@@ -20,18 +20,21 @@ OTech is built to reduce that operational overhead by providing a shared recruit
 ## What OTech can do
 
 ### 1. Recruiter workspace and account
+
 - Recruiter registration and login.
 - Authenticated workspace with recruiter profile and settings.
 - Dashboard view of recruitment activity.
 - Notifications and saved recruiter conversations.
 
 ### 2. Job management
+
 - Create, view, update and delete job records.
 - Maintain job details such as title, description, department, location, employment type, experience range and salary range.
 - Define job requirements, including required and preferred skills, experience, education, responsibilities and certifications.
 - Track job status, including active, draft, paused and closed.
 
 ### 3. Resume intake and processing
+
 - Upload resumes in batches.
 - Extract resume text and parse candidate information.
 - Process uploaded files through a background queue and track file/batch processing status.
@@ -42,6 +45,7 @@ OTech is built to reduce that operational overhead by providing a shared recruit
 The parser includes support for PDF and DOCX processing. Actual extraction quality depends on the document structure and text available in the file; scanned or unusually formatted documents may need manual review.
 
 ### 4. Candidate management
+
 - Maintain candidate profiles and their associated resumes, skills and job association.
 - Search, filter and review candidates.
 - View candidate details and other job matches.
@@ -51,6 +55,7 @@ The parser includes support for PDF and DOCX processing. Actual extraction quali
 - Keep a history of candidate stage changes.
 
 ### 5. AI-assisted resume evaluation
+
 - Evaluate candidates against a job's requirements.
 - Produce a score using configured evaluation dimensions such as required skills, preferred skills, experience, projects and education.
 - Show matched requirements, requirements that are not evidenced and points to verify during an interview.
@@ -61,6 +66,7 @@ The parser includes support for PDF and DOCX processing. Actual extraction quali
 > Scores are intended to support consistent review, not to make autonomous hiring decisions. Recruiters should inspect the underlying evidence and consider context that may not be represented in a resume.
 
 ### 6. AI Recruiter assistant
+
 - Chat with an AI assistant in the recruiter workspace.
 - Ask recruitment-related questions and request help with workspace tasks.
 - Use supported assistant actions for job and candidate workflows, interview-related tasks and recruitment insights.
@@ -70,6 +76,7 @@ The parser includes support for PDF and DOCX processing. Actual extraction quali
 The assistant uses the configured Google Gemini model. Its available actions are limited to the tools and data implemented in this application; it is not a general-purpose replacement for recruiter approval or verification.
 
 ### 7. Interview management
+
 - Create, view, update and delete interview records.
 - Associate interviews with candidates and, where applicable, jobs.
 - Set interview type (screening, technical, HR, managerial or panel), date/time, duration, interviewer and location/details.
@@ -80,6 +87,7 @@ The assistant uses the configured Google Gemini model. Its available actions are
 > An interview should be treated as scheduled only when the saved interview record is visible in the workspace. AI suggestions or conversational statements alone are not proof of persistence.
 
 ### 8. Job-posting content
+
 - Generate job-posting content from job information.
 - View generated postings and the platforms exposed by the application's platform list.
 
@@ -87,6 +95,7 @@ The assistant uses the configured Google Gemini model. Its available actions are
 > This feature generates and manages posting content inside OTech. Do not assume that it automatically publishes vacancies to external job boards; external publishing is only available if a corresponding integration is implemented and configured.
 
 ### 9. Analytics and notifications
+
 - View recruitment analytics and job-level insights.
 - Access AI-related analytics exposed by the API.
 - Receive workspace notifications for supported events such as activity, stage changes, interviews, AI events and batch progress.
@@ -94,33 +103,33 @@ The assistant uses the configured Google Gemini model. Its available actions are
 
 ## Application areas
 
-| Workspace area | Purpose |
-| --- | --- |
-| Dashboard | Recruitment overview |
-| AI Recruiter | Conversational recruitment assistant |
-| Jobs | Create and manage vacancies and requirements |
-| Candidates | Review profiles, compare applicants and manage stages |
-| Resume Intelligence | Upload and process resume batches |
-| Interviews | Coordinate and track interviews |
-| Job Publishing | Generate job-posting content and view available platforms |
-| Analytics | Recruitment and job insights |
-| Notifications | Workspace alerts |
-| Profile / Settings | Recruiter account and preferences |
+| Workspace area      | Purpose                                                   |
+| ------------------- | --------------------------------------------------------- |
+| Dashboard           | Recruitment overview                                      |
+| AI Recruiter        | Conversational recruitment assistant                      |
+| Jobs                | Create and manage vacancies and requirements              |
+| Candidates          | Review profiles, compare applicants and manage stages     |
+| Resume Intelligence | Upload and process resume batches                         |
+| Interviews          | Coordinate and track interviews                           |
+| Job Publishing      | Generate job-posting content and view available platforms |
+| Analytics           | Recruitment and job insights                              |
+| Notifications       | Workspace alerts                                          |
+| Profile / Settings  | Recruiter account and preferences                         |
 
 ## Technology stack
 
-| Layer | Technologies |
-| --- | --- |
-| Frontend | React 18, TypeScript, Vite, React Router, TanStack Query, Zustand, Tailwind CSS |
-| Backend | Node.js 26+, TypeScript, Express |
-| Database | PostgreSQL |
-| ORM and migrations | Prisma |
-| AI | Google Gemini through `@google/genai` |
-| Real-time | Socket.IO |
-| Resume processing | PDF.js, Mammoth (DOCX), JSZip |
-| Validation and security | Zod, Helmet, CORS, rate limiting, cookie handling, JWT, bcryptjs |
-| Testing | Vitest, Supertest (API integration tests) |
-| Deployment support | Docker, Docker Compose, Render Blueprint, Vercel configuration, GitHub Actions |
+| Layer                   | Technologies                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| Frontend                | React 18, TypeScript, Vite, React Router, TanStack Query, Zustand, Tailwind CSS |
+| Backend                 | Node.js 26+, TypeScript, Express                                                |
+| Database                | PostgreSQL                                                                      |
+| ORM and migrations      | Prisma                                                                          |
+| AI                      | Google Gemini through `@google/genai`                                           |
+| Real-time               | Socket.IO                                                                       |
+| Resume processing       | PDF.js, Mammoth (DOCX), JSZip                                                   |
+| Validation and security | Zod, Helmet, CORS, rate limiting, cookie handling, JWT, bcryptjs                |
+| Testing                 | Vitest, Supertest (API integration tests)                                       |
+| Deployment support      | Docker, Docker Compose, Render Blueprint, Vercel configuration, GitHub Actions  |
 
 ## Architecture
 
@@ -227,25 +236,25 @@ The Vite development server is normally available at `http://localhost:5173`; th
 
 Run these from the repository root:
 
-| Command | Description |
-| --- | --- |
-| `npm ci` | Install locked workspace dependencies |
-| `npm run dev` | Start frontend and API together |
-| `npm run dev:web` | Start the Vite frontend |
-| `npm run dev:api` | Start the Express API |
-| `npm run build` | Build all workspaces |
-| `npm run build:web` | Build the frontend |
-| `npm run build:api` | Build the API |
-| `npm run lint` | Run workspace ESLint checks |
-| `npm run typecheck` | Run TypeScript checks |
-| `npm test` | Run workspace tests |
-| `npm run test:integration` | Run API integration tests |
-| `npm run format` | Format supported source/config files |
-| `npm run format:check` | Check formatting without modifying files |
-| `npm run db:generate` | Generate Prisma Client |
-| `npm run db:migrate` | Run development migrations |
-| `npm run db:deploy` | Apply committed migrations for deployment |
-| `npm run db:seed` | Run the Prisma seed script |
+| Command                    | Description                               |
+| -------------------------- | ----------------------------------------- |
+| `npm ci`                   | Install locked workspace dependencies     |
+| `npm run dev`              | Start frontend and API together           |
+| `npm run dev:web`          | Start the Vite frontend                   |
+| `npm run dev:api`          | Start the Express API                     |
+| `npm run build`            | Build all workspaces                      |
+| `npm run build:web`        | Build the frontend                        |
+| `npm run build:api`        | Build the API                             |
+| `npm run lint`             | Run workspace ESLint checks               |
+| `npm run typecheck`        | Run TypeScript checks                     |
+| `npm test`                 | Run workspace tests                       |
+| `npm run test:integration` | Run API integration tests                 |
+| `npm run format`           | Format supported source/config files      |
+| `npm run format:check`     | Check formatting without modifying files  |
+| `npm run db:generate`      | Generate Prisma Client                    |
+| `npm run db:migrate`       | Run development migrations                |
+| `npm run db:deploy`        | Apply committed migrations for deployment |
+| `npm run db:seed`          | Run the Prisma seed script                |
 
 ## Docker Compose
 
@@ -274,19 +283,19 @@ docker compose down
 
 The API is versioned under `/api/v1`. The implemented route groups include:
 
-| Route group | Responsibility |
-| --- | --- |
-| `/api/v1/auth` | Registration, login and session/token operations |
-| `/api/v1/profile` | Recruiter profile |
-| `/api/v1/jobs` | Job and job-requirement management |
-| `/api/v1/candidates` | Candidate records, comparison, stages and notes |
-| `/api/v1/resumes` | Resume upload, processing and file access |
-| `/api/v1/evaluations` | Candidate evaluation records |
-| `/api/v1/interviews` | Interview records and question generation |
-| `/api/v1/ai` | AI chat, voice transcription, assistant actions and conversations |
-| `/api/v1/analytics` | Recruitment analytics |
-| `/api/v1/notifications` | Workspace notifications |
-| `/api/v1/postings` | Job-posting content and platform information |
+| Route group             | Responsibility                                                    |
+| ----------------------- | ----------------------------------------------------------------- |
+| `/api/v1/auth`          | Registration, login and session/token operations                  |
+| `/api/v1/profile`       | Recruiter profile                                                 |
+| `/api/v1/jobs`          | Job and job-requirement management                                |
+| `/api/v1/candidates`    | Candidate records, comparison, stages and notes                   |
+| `/api/v1/resumes`       | Resume upload, processing and file access                         |
+| `/api/v1/evaluations`   | Candidate evaluation records                                      |
+| `/api/v1/interviews`    | Interview records and question generation                         |
+| `/api/v1/ai`            | AI chat, voice transcription, assistant actions and conversations |
+| `/api/v1/analytics`     | Recruitment analytics                                             |
+| `/api/v1/notifications` | Workspace notifications                                           |
+| `/api/v1/postings`      | Job-posting content and platform information                      |
 
 Health checks:
 
