@@ -1,0 +1,166 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #000;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.5s ease;
+}
+
+.splash.out {
+  opacity: 0;
+}
+
+.stage {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  display: grid;
+  place-items: center;
+  margin-top: -70px;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 14px rgba(140, 160, 255, 0.75));
+  transition:
+    transform 0.9s cubic-bezier(0.7, 0, 0.3, 1),
+    opacity 0.7s ease;
+}
+
+.ring circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: stroke 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.emerge .ring,
+.talk .ring,
+.out .ring {
+  transform: scale(2.6);
+  opacity: 0;
+}
+
+.lift {
+  position: relative;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.emerge .lift,
+.talk .lift,
+.out .lift {
+  transform: translateY(-30px) scale(1.5);
+}
+
+.word {
+  display: block;
+  font:
+    800 52px/1 "Sora Variable",
+    Sora,
+    Inter,
+    sans-serif;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: scale(0.55);
+  animation: wordIn 0.6s 0.7s ease-out forwards;
+}
+
+@keyframes wordIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bubble {
+  position: absolute;
+  top: calc(100% - 10px);
+  left: 50%;
+  transform: translate(-50%, 8px);
+  width: min(420px, 86vw);
+  min-height: 52px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #fff;
+  color: #000;
+  font:
+    500 15px/1.45 Inter,
+    system-ui,
+    sans-serif;
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 2px;
+}
+
+.talk .bubble,
+.out .bubble {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #000;
+  margin-left: 2px;
+  vertical-align: -2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.skip {
+  position: absolute;
+  bottom: 28px;
+  font:
+    12px Inter,
+    sans-serif;
+  color: #777;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring circle,
+  .word {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
+}
