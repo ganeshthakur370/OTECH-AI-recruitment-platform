@@ -1,8 +1,9 @@
+
 databases:
   - name: otech-db
     databaseName: otech
     user: otech
-    plan: 0.1c-256mb
+    plan: free
     region: singapore
     ipAllowList: []
 
@@ -10,16 +11,12 @@ services:
   - type: web
     name: otech-api
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     region: singapore
     dockerfilePath: ./apps/api/Dockerfile
     dockerContext: .
     healthCheckPath: /readyz
     autoDeployTrigger: off
-    disk:
-      name: otech-uploads
-      mountPath: /var/data
-      sizeGB: 5
     envVars:
       - key: NODE_ENV
         value: production
@@ -38,7 +35,7 @@ services:
       - key: COOKIE_SAME_SITE
         value: none
       - key: UPLOAD_DIR
-        value: /var/data/uploads
+        value: /app/uploads
       - key: CORS_ORIGIN
         sync: false
       - key: GEMINI_API_KEY
