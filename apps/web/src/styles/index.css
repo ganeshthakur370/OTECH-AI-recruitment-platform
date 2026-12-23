@@ -1,0 +1,160 @@
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/inter";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0a0a0a;
+  --muted: #5f6368;
+  --hairline: #e7e7ea;
+  --tint: #f7f7f8;
+  --accent: #1f3bff;
+}
+
+* {
+  border-color: var(--hairline);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Sora Variable", Sora, Inter, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 hover:bg-accent/90 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-white text-ink border border-hairline rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 hover:bg-tint active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-muted rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 hover:bg-tint hover:text-ink inline-flex items-center gap-2;
+  }
+  .input-base {
+    @apply w-full rounded-lg border border-hairline bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/60 outline-none transition-all duration-150 focus:border-accent focus:ring-2 focus:ring-accent/15;
+  }
+  .label-base {
+    @apply block text-xs font-medium uppercase tracking-wide text-muted mb-1.5;
+  }
+  .card {
+    @apply bg-white rounded-lg border border-hairline p-5;
+  }
+  .table-base {
+    @apply w-full text-sm;
+  }
+  .table-base th {
+    @apply text-left text-xs font-medium uppercase tracking-wide text-muted px-4 py-3 border-b border-hairline whitespace-nowrap;
+  }
+  .table-base td {
+    @apply px-4 py-3 border-b border-hairline align-middle;
+  }
+  .table-base tr:last-child td {
+    @apply border-b-0;
+  }
+  .table-base tr:hover td {
+    @apply bg-tint/60;
+  }
+}
+
+@media (max-width: 640px) {
+  .table-base.mobile-stack {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+    border-collapse: separate;
+  }
+  .table-base.mobile-stack thead {
+    display: none;
+  }
+  .table-base.mobile-stack tbody {
+    display: grid;
+    gap: 12px;
+  }
+  .table-base.mobile-stack tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .table-base.mobile-stack tbody td {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 0 !important;
+    overflow-wrap: anywhere;
+  }
+  .table-base.mobile-stack tbody td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .table-base.mobile-stack tbody td[data-label=""]::before {
+    display: none;
+  }
+  .table-base.mobile-stack tbody td[data-mobile-full="true"] {
+    grid-column: 1 / -1;
+  }
+  .table-base.mobile-stack tbody tr:hover td {
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d9de;
+  border-radius: 5px;
+  border: 2px solid #fff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c4c4cb;
+}
